@@ -1,5 +1,14 @@
 # 更新日志
 
+## 1.1.0 — 2026-12-01
+
+按 kyant.gitbook.io/backdrop 文档补全组件与玻璃参数。
+
+- `LiquidGlassSlider`：轨道单独进 backdrop 层，拇指用 `rememberCombinedBackdrop` 同时折射背景与轨道；拖动 1:1，按压在 `layerBlock` 缩放。
+- `LiquidGlassBottomSheet`：玻璃抽屉，向下拖 120dp 触发 dismiss，未过阈值弹回。
+- `LiquidNavStyle` 扩展：`continuousCorners`（G2 `Capsule`）、`highlight`/`shadow`/`innerShadow`、`brightness/contrast/saturation`；效果顺序 `colorFilter ⇒ blur ⇒ lens`。
+- 导航栏形状默认改 Continuous 胶囊。
+
 ## Aurora 皮肤（2026-11-30）
 
 - `AuroraGlassNavBar`：栏后三层错位霓虹光、四段渐变液态胶囊、旋转棱镜边框、3.8s 周期扫光、选中火花与文字渐变。

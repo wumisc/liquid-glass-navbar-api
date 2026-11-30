@@ -57,7 +57,13 @@ import com.kyant.backdrop.backdrops.rememberLayerBackdrop
 import com.kyant.backdrop.drawBackdrop
 import com.kyant.backdrop.effects.blur
 import com.kyant.backdrop.effects.lens
+import com.kyant.backdrop.effects.colorControls
 import com.kyant.backdrop.effects.vibrancy
+import com.kyant.backdrop.highlight.Highlight
+import com.kyant.backdrop.shadow.InnerShadow
+import com.kyant.backdrop.shadow.Shadow
+import com.kyant.shapes.Capsule
+import com.kyant.shapes.RoundedCornerStyle
 import io.github.wumisc.liquidglass.AuroraPalette
 import kotlinx.coroutines.launch
 import kotlin.math.abs
@@ -83,6 +89,18 @@ data class LiquidNavStyle(
     val refractionHeight: Dp = 16.dp,
     val refractionAmount: Dp = 32.dp,
     val aurora: AuroraTint? = null,
+    /** 连续圆角（G2）：true 时用 Shapes 的 Continuous 胶囊，圆角过渡更像 iOS。 */
+    val continuousCorners: Boolean = true,
+    /** 边缘高光；null 关闭。 */
+    val highlight: Highlight? = Highlight.Default,
+    /** 外阴影；null 关闭。 */
+    val shadow: Shadow? = Shadow.Default,
+    /** 内阴影；null 关闭。 */
+    val innerShadow: InnerShadow? = InnerShadow.Default,
+    /** 背景调色：亮度 / 对比度 / 饱和度，顺序在 blur 之前。 */
+    val brightness: Float = 0f,
+    val contrast: Float = 1f,
+    val saturation: Float = 1.5f,
 ) {
     companion object {
         /** 文档 Get started 里的基础玻璃条。 */
@@ -176,7 +194,9 @@ fun LiquidGlassNavBar(
 ) {
     if (items.isEmpty()) return
     val density = LocalDensity.current
-    val shape = RoundedCornerShape(style.cornerRadius)
+    val shape: androidx.compose.ui.graphics.Shape =
+        if (style.continuousCorners) Capsule(RoundedCornerStyle.Continuous)
+        else RoundedCornerShape(style.cornerRadius)
     val springSpec = spring(1f, 1000f, 0.001f)
 
     val selectedAnim = remember { Animatable(selectedIndex.toFloat()) }
@@ -257,7 +277,11 @@ fun LiquidGlassNavBar(
                     backdrop = backdrop,
                     shape = { shape },
                     effects = {
-                        vibrancy()
+                        colorControls(
+                            brightness = style.brightness,
+                            contrast = style.contrast,
+                            saturation = style.saturation,
+                        )
                         blur(with(density) { style.blurRadius.toPx() })
                         lens(
                             refractionHeight = with(density) { style.refractionHeight.toPx() },
@@ -266,6 +290,9 @@ fun LiquidGlassNavBar(
                             chromaticAberration = style.aurora != null,
                         )
                     },
+                    highlight = { style.highlight },
+                    shadow = { style.shadow },
+                    innerShadow = { style.innerShadow },
                     layerBlock = {
                         val scale = lerp(1f, 1f + (16.dp.toPx() / size.width), pressAnim.value)
                         scaleX = scale

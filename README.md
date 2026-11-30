@@ -66,9 +66,21 @@ LiquidGlassNavScaffold(
 | `LiquidGlassNavBar` | 只要栏，自己传 `backdrop` |
 | `LiquidNavItem` | 图标 + 文字 |
 | `LiquidNavStyle` | 玻璃物理（blur / refraction / 圆角 / 底色 / 内容色）；`LiquidNavStyle.neon(AuroraPalette.fromHue(300f))` 是夜店皮肤 |
+| `LiquidGlassSlider` | 玻璃滑块，拇指同时折射背景与轨道（`rememberCombinedBackdrop`） |
+| `LiquidGlassBottomSheet` | 玻璃底部抽屉，向下拖 120dp 触发 dismiss，否则弹回 |
 | `AuroraTint` | 皮肤参数（调色板、扫光周期） |
 
 交互：栏上左右拖按栏宽归一化，每帧给弹簧一个新目标（阻尼跟手），跨格时指示器被拉长；抬手吸附最近一格并回调。点击 tab 直接驱动同一颗胶囊。
+
+### 玻璃参数（`LiquidNavStyle`）
+
+| 字段 | 说明 |
+|---|---|
+| `continuousCorners` | 默认 `true`，用 Shapes 的 `Capsule(RoundedCornerStyle.Continuous)`，G2 连续圆角 |
+| `blurRadius` / `refractionHeight` / `refractionAmount` | 模糊与透镜；顺序固定 `colorFilter ⇒ blur ⇒ lens` |
+| `brightness` / `contrast` / `saturation` | 背景调色，默认 `0 / 1 / 1.5`（等同 `vibrancy()`） |
+| `highlight` / `shadow` / `innerShadow` | 边缘高光、外阴影、内阴影，可传 `null` 关闭 |
+| `aurora` | 夜店皮肤；`null` 时是白玻璃 |
 
 ## 致敬 🫡
 
@@ -77,3 +89,17 @@ LiquidGlassNavScaffold(
 - [wumisc/RGBBeat](https://github.com/wumisc/rgbbeat) — `samples/rgbbeat/` 保留原始落地源码作对照
 
 只保留皮肤相关代码；导航栏、V2 tabs、组件包装、demo 已删除。
+
+
+## 覆盖范围（对照文档）
+
+| 文档条目 | 状态 |
+|---|---|
+| Glass Bottom Bar | ✅ |
+| Interactive Glass Bottom Bar（按压缩放 + layerBlock） | ✅ |
+| Glass Slider（Combined backdrop） | ✅ |
+| Glass Bottom Sheet | ✅ |
+| Smoother rounded corners（G2 Continuous） | ✅ |
+| Backdrop effects（color controls / vibrancy / blur / lens / highlight / shadow / inner shadow） | ✅ |
+| Progressive blur | ⬜ 待做（文档该页当前不可访问，效果需要独立渐变模糊着色器） |
+| Canvas backdrop / empty backdrop / exportedBackdrop | ⬜ 未接进高层 API（底层库本身支持，需要时可直接用） |
