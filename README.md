@@ -41,6 +41,35 @@ AuroraDefaults.Glass.copy(blurRadius = 24.dp)   // 中低端 GPU 降一档
 
 玻璃配方集中在 `AuroraDefaults.Glass`：blur 30dp / refraction 26·24dp / chromatic 0.62，属于重玻璃。
 
+
+## 导航栏接口（v1.0.0）
+
+底子是 [Backdrop 官方文档](https://kyant.gitbook.io/backdrop) 的 Glass Bottom Bar / Interactive Glass Bottom Bar：
+`drawBackdrop` 里 `vibrancy() + blur() + lens()`，按压放大放在 `layerBlock`，**内容缩放、背景不缩放**。
+
+```kotlin
+LiquidGlassNavScaffold(
+    items = listOf(
+        LiquidNavItem("首页", Icons.Home),
+        LiquidNavItem("功能", Icons.Build),
+        LiquidNavItem("关于", Icons.Info),
+    ),
+    selectedIndex = page,
+    onSelected = { page = it },
+    style = LiquidNavStyle.neon(),      // 换成夜店皮肤；默认 LiquidNavStyle.Default 是白玻璃
+) { PageContent(page) }
+```
+
+| API | 作用 |
+|---|---|
+| `LiquidGlassNavScaffold` | 内容 + 悬浮栏整体件，`rememberLayerBackdrop { drawRect(bg); drawContent() }` 把背景与内容录进同一层 |
+| `LiquidGlassNavBar` | 只要栏，自己传 `backdrop` |
+| `LiquidNavItem` | 图标 + 文字 |
+| `LiquidNavStyle` | 玻璃物理（blur / refraction / 圆角 / 底色 / 内容色）；`LiquidNavStyle.neon(AuroraPalette.fromHue(300f))` 是夜店皮肤 |
+| `AuroraTint` | 皮肤参数（调色板、扫光周期） |
+
+交互：栏上左右拖按栏宽归一化，每帧给弹簧一个新目标（阻尼跟手），跨格时指示器被拉长；抬手吸附最近一格并回调。点击 tab 直接驱动同一颗胶囊。
+
 ## 致敬 🫡
 
 - [Kyant0/AndroidLiquidGlass](https://github.com/Kyant0/AndroidLiquidGlass) — `io.github.kyant0:backdrop-android:2.0.1` 与 `io.github.kyant0:shapes:1.2.1`，玻璃折射、透镜、高光、形状全部来自这里（Apache-2.0）
