@@ -1,0 +1,66 @@
+plugins {
+    id 'com.android.library'
+    id 'org.jetbrains.kotlin.plugin.compose'
+    id 'maven-publish'
+}
+
+android {
+    namespace 'io.github.wumisc.liquidglass'
+    compileSdk 37
+
+    defaultConfig {
+        minSdk 33
+        consumerProguardFiles 'consumer-rules.pro'
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_21
+        targetCompatibility JavaVersion.VERSION_21
+    }
+
+    buildFeatures {
+        compose true
+    }
+
+    publishing {
+        singleVariant('release') {
+            withSourcesJar()
+        }
+    }
+}
+
+afterEvaluate {
+    publishing {
+        publications {
+            release(MavenPublication) {
+                from components.release
+                groupId = 'io.github.wumisc'
+                artifactId = 'liquid-glass-navbar'
+                // 版本取自 -Pversion（JitPack 按 tag 传入），本地发布回落到 1.1.1
+                version = project.findProperty('version') ?: '1.4.0'
+            }
+        }
+    }
+}
+
+dependencies {
+    // Compose：只依赖 UI / Foundation / Material3 的图标，不绑 Material 主题。
+    // 【SafeWalk 版】tabs 组件用了 1.10 才有的 graphicsLayer(colorFilter) 与
+    // fastCoerceIn / fastRoundToInt，BOM 2024.12（1.7.6）编不过，这里显式锁版本。
+    api 'androidx.compose.ui:ui:1.10.5'
+    api 'androidx.compose.foundation:foundation:1.10.5'
+    api 'androidx.compose.animation:animation:1.10.5'
+    api 'androidx.compose.material3:material3:1.4.0'
+    api 'androidx.compose.runtime:runtime:1.10.5'
+
+    // 唯一硬依赖：Miuix 的 blur 栈（内部已封装 Kyant0 的 backdrop / lens / vibrancy）
+    api 'top.yukonga.miuix.kmp:miuix-blur:0.9.4'
+
+    // 【SafeWalk 版导航栏】tabs 组件直接使用 Kyant0 backdrop 2.x 的 Backdrop / lens /
+    // Highlight / Capsule，与 miuix-blur 内部同源但版本更完整，必须显式声明。
+    api 'io.github.kyant0:backdrop-android:2.0.1'
+    // 液态胶囊形状（Capsule）：backdrop 只管折射，形状在独立 artifact 里
+    api 'io.github.kyant0:shapes:1.2.1'
+
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3'
+}
