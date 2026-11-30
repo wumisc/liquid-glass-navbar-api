@@ -101,5 +101,25 @@ LiquidGlassNavScaffold(
 | Glass Bottom Sheet | ✅ |
 | Smoother rounded corners（G2 Continuous） | ✅ |
 | Backdrop effects（color controls / vibrancy / blur / lens / highlight / shadow / inner shadow） | ✅ |
-| Progressive blur | ⬜ 待做（文档该页当前不可访问，效果需要独立渐变模糊着色器） |
-| Canvas backdrop / empty backdrop / exportedBackdrop | ⬜ 未接进高层 API（底层库本身支持，需要时可直接用） |
+| Progressive blur | ✅ `LiquidGlassProgressiveBlur`（blur + AGSL 纵向渐变着色器） |
+| Canvas backdrop / empty backdrop | ✅ `rememberGlassCanvasBackdrop` / `emptyGlassBackdrop` |
+| exportedBackdrop / runtimeShaderEffect 自定义 | ⚠️ 底层库可直接用（`drawBackdrop(exportedBackdrop = …)`） |
+
+## 渐进模糊用法
+
+```kotlin
+val backdrop = rememberLayerBackdrop { drawRect(bg); drawContent() }
+
+Box(Modifier.fillMaxSize()) {
+    Content(Modifier.layerBackdrop(backdrop))
+    LiquidGlassProgressiveBlur(
+        backdrop = backdrop,
+        modifier = Modifier.align(Alignment.TopCenter),
+        height = 128.dp,
+        blurRadius = 4.dp,
+        tint = Color(0xFF0B0714),
+        tintIntensity = 0.8f,
+        fadeAtBottom = true,
+    )
+}
+```

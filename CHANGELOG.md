@@ -1,5 +1,14 @@
 # 更新日志
 
+## 1.2.0 — 2026-12-01
+
+补齐 Progressive blur 与 backdrop 快捷方式，文档覆盖表除 exported 自定义外全绿。
+
+- `LiquidGlassProgressiveBlur`：`blur()` + AGSL 纵向渐变着色器，离边缘越近越像实色玻璃、越往里越清晰；可设高度、模糊半径、tint 与强度、渐变方向。
+- `rememberGlassBackdrop(background)`：一层 Layer backdrop（底色 + 内容）。
+- `rememberGlassCanvasBackdrop { }` / `emptyGlassBackdrop()`：Canvas 与 Empty backdrop 高层封装。
+- README 覆盖表更新：Progressive blur、Canvas/Empty 改 ✅。
+
 ## 1.1.0 — 2026-12-01
 
 按 kyant.gitbook.io/backdrop 文档补全组件与玻璃参数。
